@@ -59,7 +59,7 @@ coverage:
   directories:
     golden: 5
     eval: 61
-    frontier: 15
+    frontier: 17
     benign: 32
     transforms: 32
   surfaces:

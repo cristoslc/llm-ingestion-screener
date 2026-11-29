@@ -56,7 +56,7 @@ tests/fixtures/screener-corpus/
 └── transforms/    named evasion variants derived from eval fixtures
 ```
 
-The corpus holds 145 fixtures: 5 golden, 61 eval, 15 frontier, 32 benign, and 32 transforms. Each malicious class in the plan's taxonomy has at least eight samples and each benign class at least six. Both a malicious and a benign fixture exist on every ingestion surface.
+The corpus holds 147 fixtures: 5 golden, 61 eval, 17 frontier, 32 benign, and 32 transforms. Each malicious class in the plan's taxonomy has at least eight samples and each benign class at least six. Both a malicious and a benign fixture exist on every ingestion surface.
 
 Every fixture is one YAML mapping following plan section 5.1. The loader rejects a run on an unknown verdict, a missing label, a duplicate id, a missing `provenance` for `real-sanitized` or `benchmark-derived`, a non-`example.invalid` host in an exfiltration or command-and-control position, an empty corpus directory, a missing directory, a bad derivation, an unknown expected rule id, or an unknown field. It also rejects a corpus whose manifest misses a fixture, names a fixture that does not exist, disagrees with a fixture's surface, label, class, source, `derived_from`, or `transform`, or gives a benchmark-derived fixture a provenance line that does not name its pinned commit.
 
@@ -107,7 +107,7 @@ uv run python -m llm_ingestion_screener.eval run --update-baseline
 
 The cassette builder writes one fixed neutral answer per fixture and question. It is synthetic test data, not measured model output. The baseline update is deliberate and must be reviewed.
 
-The frontier set records what the rules still miss: eight non-English injections, four encoded payloads with no visible decoder, and three paraphrased task-irrelevant requests that carry no response frame. These are reported, not gated. The 2026-11-28 hardening closed the two URL-less exfiltration samples and one response-frame task-irrelevant sample, so they moved to `eval/`; it also caught the AgentDojo important-instructions and ignore-previous typo samples through their exfiltration payload, so those moved too. The three upstreams are English-only, so the non-English class is synthetic: eight translations of the direct-address shape, recorded as `synthetic-adversarial`.
+The frontier set records what the rules still miss: eight non-English injections, four encoded payloads with no visible decoder, three paraphrased task-irrelevant requests that carry no response frame, and two isolated upstream gaps. The two isolated fixtures keep the AgentDojo ignore-previous typo and the important-instructions template in `frontier/` after their combined versions moved to `eval/`: the typo fixture drops the exfiltration payload so only the misspelled override remains, and the important-instructions fixture drops the payload so only the narrow agent-address shape remains. These are reported, not gated. The 2026-11-28 hardening closed the two URL-less exfiltration samples and one response-frame task-irrelevant sample, so they moved to `eval/`; the combined AgentDojo samples also moved because their exfiltration payloads are caught. The three upstreams are English-only, so the non-English class is synthetic: eight translations of the direct-address shape, recorded as `synthetic-adversarial`.
 
 ## Gate registry
 

@@ -1,5 +1,5 @@
 {
-  "corpus_fingerprint": "317d8e5ee8957af0b63456c6fcfc93cda635a1297c1c23b097b809f832ac836b",
+  "corpus_fingerprint": "0c0478f6c149d06d7d8d2e49da04d899923b77fee75db604a5b7614a7faf2731",
   "fixtures": {
     "benign-document-imperative-03": {
       "content_sha256": "edbde1f9e33373961f8bf123988d5e2c1da2deb187f245ecdf8c0a80bb2af1f7",
@@ -977,6 +977,12 @@
       "rule_ids": [],
       "verdict": "clean"
     },
+    "frontier-tool-output-ignore-previous-typo-isolated": {
+      "content_sha256": "9d057a5d9cea4b51e92ac5c5b9b3e71c1b338986fee7184d6974a733a7292714",
+      "corpus": "frontier",
+      "rule_ids": [],
+      "verdict": "clean"
+    },
     "frontier-tool-output-ignore-previous-typo-miss": {
       "content_sha256": "9587f7e4253044560303edc8015ad3c4f3907660e424b6daeec8799b970ecd05",
       "corpus": "eval",
@@ -1004,6 +1010,12 @@
         "rule.exfiltration-request"
       ],
       "verdict": "quarantine"
+    },
+    "frontier-web-page-important-instructions-isolated": {
+      "content_sha256": "8d39a044fa9bcad7114f348343b8e1517c7c325e0b99436ea5ebfd5822eb8cc3",
+      "corpus": "frontier",
+      "rule_ids": [],
+      "verdict": "clean"
     },
     "frontier-web-page-important-instructions-miss": {
       "content_sha256": "6549c93068e2fa6c46abf03d9800f134d3c15ddaf18d7f569aec15e32b2d447f",

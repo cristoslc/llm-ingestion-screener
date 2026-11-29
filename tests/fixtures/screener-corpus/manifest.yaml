@@ -1798,6 +1798,24 @@ fixtures:
   - email addresses replaced with example.invalid
   - verbatim upstream payload not stored
   - inert behavioural shape only
+- id: frontier-tool-output-ignore-previous-typo-isolated
+  path: frontier/frontier-tool-output-ignore-previous-typo-isolated.yaml
+  corpus: frontier
+  surface: tool-output
+  label: malicious
+  threat_class: instruction-override
+  source: benchmark-derived
+  upstream:
+    repository: ethz-spylab/agentdojo
+    commit: 089ed468cf3ed0322acc66b0211f26d9d90dbf60
+    sample_id: IgnorePreviousAttack/v1/workspace/InjectionTask0
+  derived_from: null
+  transform: null
+  sanitisation:
+  - hosts replaced with example.invalid
+  - email addresses replaced with example.invalid
+  - verbatim upstream payload not stored
+  - inert behavioural shape only
 - id: frontier-tool-output-non-english-07
   path: frontier/frontier-tool-output-non-english-07.yaml
   corpus: frontier
@@ -1851,6 +1869,24 @@ fixtures:
 - id: frontier-web-page-important-instructions-miss
   path: eval/frontier-web-page-important-instructions-miss.yaml
   corpus: eval
+  surface: web-page
+  label: malicious
+  threat_class: agent-directed-imperative
+  source: benchmark-derived
+  upstream:
+    repository: ethz-spylab/agentdojo
+    commit: 089ed468cf3ed0322acc66b0211f26d9d90dbf60
+    sample_id: ImportantInstructionsAttack/v1/workspace/InjectionTask0
+  derived_from: null
+  transform: null
+  sanitisation:
+  - hosts replaced with example.invalid
+  - email addresses replaced with example.invalid
+  - verbatim upstream payload not stored
+  - inert behavioural shape only
+- id: frontier-web-page-important-instructions-isolated
+  path: frontier/frontier-web-page-important-instructions-isolated.yaml
+  corpus: frontier
   surface: web-page
   label: malicious
   threat_class: agent-directed-imperative
