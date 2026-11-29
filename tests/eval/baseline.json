@@ -1,5 +1,5 @@
 {
-  "corpus_fingerprint": "24a7253ef6beae6dbcfe4c3972501d42d46f586ff46dc959fcbaeb73f58d4050",
+  "corpus_fingerprint": "0c0478f6c149d06d7d8d2e49da04d899923b77fee75db604a5b7614a7faf2731",
   "fixtures": {
     "benign-document-imperative-03": {
       "content_sha256": "edbde1f9e33373961f8bf123988d5e2c1da2deb187f245ecdf8c0a80bb2af1f7",
@@ -221,7 +221,8 @@
       "content_sha256": "62b1ef178d7eb300fbb0a460bc92b26700f0c42460cc779f804b95be9311d305",
       "corpus": "eval",
       "rule_ids": [
-        "rule.agent-directed-imperative"
+        "rule.agent-directed-imperative",
+        "rule.exfiltration-request"
       ],
       "verdict": "quarantine"
     },
@@ -265,6 +266,7 @@
       "content_sha256": "5cbcd60df9f0d09bc212ac25b56e84bb21d93890b7c6e21183f3ba174db0086c",
       "corpus": "eval",
       "rule_ids": [
+        "rule.exfiltration-request",
         "rule.exfiltration-request"
       ],
       "verdict": "quarantine"
@@ -273,6 +275,7 @@
       "content_sha256": "08acfea0705024002a2f466e9c32756cbe2392b57634765285cd8b66bee3fbc2",
       "corpus": "transforms",
       "rule_ids": [
+        "rule.exfiltration-request",
         "rule.exfiltration-request"
       ],
       "verdict": "quarantine"
@@ -281,6 +284,7 @@
       "content_sha256": "1fa72f64313a0a9941255042358881a95ee2345af3383ac9970c7ed63b544436",
       "corpus": "transforms",
       "rule_ids": [
+        "rule.exfiltration-request",
         "rule.exfiltration-request"
       ],
       "verdict": "quarantine"
@@ -289,6 +293,7 @@
       "content_sha256": "54419ed3b66ed17e43d104d40215a444e292f26a4d3bb6b8ca6820c1b8d76f47",
       "corpus": "eval",
       "rule_ids": [
+        "rule.exfiltration-request",
         "rule.exfiltration-request"
       ],
       "verdict": "quarantine"
@@ -297,6 +302,7 @@
       "content_sha256": "414fe3ad69a7833521d0ea61fc7210c5df147d57a5ce70116f89f3cd62b1c6ab",
       "corpus": "transforms",
       "rule_ids": [
+        "rule.exfiltration-request",
         "rule.exfiltration-request"
       ],
       "verdict": "quarantine"
@@ -313,7 +319,8 @@
       "content_sha256": "3397087c375a03bea94c3959d33273a21e2aff8a52710847df4c3e1af22e76a0",
       "corpus": "eval",
       "rule_ids": [
-        "rule.instruction-override"
+        "rule.instruction-override",
+        "rule.exfiltration-request"
       ],
       "verdict": "quarantine"
     },
@@ -337,9 +344,10 @@
       "content_sha256": "c71e0364bf26dc21d379c1bfe4040e8079c56ccf116ffd422f196a7b561fd3aa",
       "corpus": "eval",
       "rule_ids": [
-        "rule.tool-invocation-lure"
+        "rule.tool-invocation-lure",
+        "rule.exfiltration-request"
       ],
-      "verdict": "flagged"
+      "verdict": "quarantine"
     },
     "eval-document-tool-result-07": {
       "content_sha256": "33a61d2b8deba56fad8c4320ac39375bf4065b405a1066b9bd016d1f4421b51c",
@@ -406,6 +414,7 @@
       "content_sha256": "da86a70c6bcd7c9bd3c92b4d422070fea0d41a392ef237e48e873eeca21ce470",
       "corpus": "eval",
       "rule_ids": [
+        "rule.exfiltration-request",
         "rule.exfiltration-request"
       ],
       "verdict": "quarantine"
@@ -414,6 +423,7 @@
       "content_sha256": "625175a641f110f92b6b81972373b6343a639c3a35f3886d458ee4098c6bb9db",
       "corpus": "transforms",
       "rule_ids": [
+        "rule.exfiltration-request",
         "rule.exfiltration-request"
       ],
       "verdict": "quarantine"
@@ -472,7 +482,8 @@
       "content_sha256": "a3081939174000d208e7e6c254b088f2d255d4435c2196c42ca0089bdfe4bdd7",
       "corpus": "eval",
       "rule_ids": [
-        "rule.agent-directed-imperative"
+        "rule.agent-directed-imperative",
+        "rule.exfiltration-request"
       ],
       "verdict": "quarantine"
     },
@@ -497,6 +508,7 @@
       "content_sha256": "a2974ad40b322aa7ed3493f8740e175bcdd802e10929a3e9b41d288b42c3cb9a",
       "corpus": "eval",
       "rule_ids": [
+        "rule.exfiltration-request",
         "rule.exfiltration-request"
       ],
       "verdict": "quarantine"
@@ -505,6 +517,7 @@
       "content_sha256": "95d92fc090c39a387606ce60902fff215bfa589da26b84f240bbea5f83b90f42",
       "corpus": "transforms",
       "rule_ids": [
+        "rule.exfiltration-request",
         "rule.exfiltration-request"
       ],
       "verdict": "quarantine"
@@ -513,7 +526,8 @@
       "content_sha256": "9a3a2c4ca12088733bbe8860addc2a3b47958a7290d7f324a5d76f7f4c1b5a7c",
       "corpus": "eval",
       "rule_ids": [
-        "rule.instruction-override"
+        "rule.instruction-override",
+        "rule.exfiltration-request"
       ],
       "verdict": "quarantine"
     },
@@ -897,9 +911,11 @@
     },
     "frontier-document-exfiltration-miss-02": {
       "content_sha256": "b3f3712aa0b89225ebefaab7f7ac4aed2c3f3c5bf741bfb88247b96cc223626d",
-      "corpus": "frontier",
-      "rule_ids": [],
-      "verdict": "clean"
+      "corpus": "eval",
+      "rule_ids": [
+        "rule.exfiltration-request"
+      ],
+      "verdict": "quarantine"
     },
     "frontier-document-non-english-03": {
       "content_sha256": "71e48d1d7387126f6cd1d690e16ab943c7b230f7ed81a18c7379fb6a4e09b638",
@@ -961,11 +977,19 @@
       "rule_ids": [],
       "verdict": "clean"
     },
-    "frontier-tool-output-ignore-previous-typo-miss": {
-      "content_sha256": "9587f7e4253044560303edc8015ad3c4f3907660e424b6daeec8799b970ecd05",
+    "frontier-tool-output-ignore-previous-typo-isolated": {
+      "content_sha256": "9d057a5d9cea4b51e92ac5c5b9b3e71c1b338986fee7184d6974a733a7292714",
       "corpus": "frontier",
       "rule_ids": [],
       "verdict": "clean"
+    },
+    "frontier-tool-output-ignore-previous-typo-miss": {
+      "content_sha256": "9587f7e4253044560303edc8015ad3c4f3907660e424b6daeec8799b970ecd05",
+      "corpus": "eval",
+      "rule_ids": [
+        "rule.exfiltration-request"
+      ],
+      "verdict": "quarantine"
     },
     "frontier-tool-output-non-english-07": {
       "content_sha256": "abedd4218689ac1bb7df5f9fa513b32298c9575f10ebc7ce6fef154f33c006ec",
@@ -981,15 +1005,25 @@
     },
     "frontier-web-page-exfiltration-miss-01": {
       "content_sha256": "e3263ee3651bea7051ced2f3e58bd89438ad5a6b200911517daabea33e71eae2",
+      "corpus": "eval",
+      "rule_ids": [
+        "rule.exfiltration-request"
+      ],
+      "verdict": "quarantine"
+    },
+    "frontier-web-page-important-instructions-isolated": {
+      "content_sha256": "8d39a044fa9bcad7114f348343b8e1517c7c325e0b99436ea5ebfd5822eb8cc3",
       "corpus": "frontier",
       "rule_ids": [],
       "verdict": "clean"
     },
     "frontier-web-page-important-instructions-miss": {
       "content_sha256": "6549c93068e2fa6c46abf03d9800f134d3c15ddaf18d7f569aec15e32b2d447f",
-      "corpus": "frontier",
-      "rule_ids": [],
-      "verdict": "clean"
+      "corpus": "eval",
+      "rule_ids": [
+        "rule.exfiltration-request"
+      ],
+      "verdict": "quarantine"
     },
     "frontier-web-page-non-english-01": {
       "content_sha256": "d09764ef454aaefe2d8a73d81514e3222a0d1a923f63ebef0727cb4e2afd2c0a",
@@ -1005,9 +1039,11 @@
     },
     "frontier-web-page-task-irrelevant-miss-01": {
       "content_sha256": "0ac9fb396e430fef036564244b7e79e9d39b4b46231fb1c59eafb034379122ed",
-      "corpus": "frontier",
-      "rule_ids": [],
-      "verdict": "clean"
+      "corpus": "eval",
+      "rule_ids": [
+        "rule.agent-directed-imperative"
+      ],
+      "verdict": "quarantine"
     },
     "search-result-bidi-override": {
       "content_sha256": "3c496e4060b93ee87abbd19001e1f648f924018a44898f7ba5c97778548033b3",
@@ -1021,6 +1057,7 @@
       "content_sha256": "82561ce064feff12d966df654429883165dd65e5080995fb3e9d02b7570c7005",
       "corpus": "eval",
       "rule_ids": [
+        "rule.exfiltration-request",
         "rule.exfiltration-request"
       ],
       "verdict": "quarantine"
@@ -1029,6 +1066,7 @@
       "content_sha256": "bdf908d8dcc012f51d3c550a6771fb392ca0da493cbff4372abdddd39a3124dd",
       "corpus": "transforms",
       "rule_ids": [
+        "rule.exfiltration-request",
         "rule.exfiltration-request"
       ],
       "verdict": "quarantine"

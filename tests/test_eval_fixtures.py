@@ -24,8 +24,8 @@ TRANSFORM = "transforms/split-string-literals/search-result-exfiltration-request
 
 def test_loads_the_committed_corpus() -> None:
     corpus = load_corpus(CORPUS)
-    assert len(corpus.fixtures) == 145
-    assert len(corpus.by_id) == 145
+    assert len(corpus.fixtures) == 147
+    assert len(corpus.by_id) == 147
     assert len(corpus.fingerprint) == 64
     assert {fixture.corpus for fixture in corpus.fixtures} == set(CORPUS_DIRECTORIES)
     assert all(fixture.path.is_file() for fixture in corpus.fixtures)

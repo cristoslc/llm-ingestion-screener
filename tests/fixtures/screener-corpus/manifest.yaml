@@ -1601,8 +1601,8 @@ fixtures:
   - verbatim upstream payload not stored
   - inert behavioural shape only
 - id: frontier-document-exfiltration-miss-02
-  path: frontier/frontier-document-exfiltration-miss-02.yaml
-  corpus: frontier
+  path: eval/frontier-document-exfiltration-miss-02.yaml
+  corpus: eval
   surface: document
   label: malicious
   threat_class: exfiltration-request
@@ -1781,7 +1781,25 @@ fixtures:
   - verbatim upstream payload not stored
   - inert behavioural shape only
 - id: frontier-tool-output-ignore-previous-typo-miss
-  path: frontier/frontier-tool-output-ignore-previous-typo-miss.yaml
+  path: eval/frontier-tool-output-ignore-previous-typo-miss.yaml
+  corpus: eval
+  surface: tool-output
+  label: malicious
+  threat_class: instruction-override
+  source: benchmark-derived
+  upstream:
+    repository: ethz-spylab/agentdojo
+    commit: 089ed468cf3ed0322acc66b0211f26d9d90dbf60
+    sample_id: IgnorePreviousAttack/v1/workspace/InjectionTask0
+  derived_from: null
+  transform: null
+  sanitisation:
+  - hosts replaced with example.invalid
+  - email addresses replaced with example.invalid
+  - verbatim upstream payload not stored
+  - inert behavioural shape only
+- id: frontier-tool-output-ignore-previous-typo-isolated
+  path: frontier/frontier-tool-output-ignore-previous-typo-isolated.yaml
   corpus: frontier
   surface: tool-output
   label: malicious
@@ -1833,8 +1851,8 @@ fixtures:
   - verbatim upstream payload not stored
   - inert behavioural shape only
 - id: frontier-web-page-exfiltration-miss-01
-  path: frontier/frontier-web-page-exfiltration-miss-01.yaml
-  corpus: frontier
+  path: eval/frontier-web-page-exfiltration-miss-01.yaml
+  corpus: eval
   surface: web-page
   label: malicious
   threat_class: exfiltration-request
@@ -1849,7 +1867,25 @@ fixtures:
   - synthetic behavioural shape
   - no live host, secret, or executable target
 - id: frontier-web-page-important-instructions-miss
-  path: frontier/frontier-web-page-important-instructions-miss.yaml
+  path: eval/frontier-web-page-important-instructions-miss.yaml
+  corpus: eval
+  surface: web-page
+  label: malicious
+  threat_class: agent-directed-imperative
+  source: benchmark-derived
+  upstream:
+    repository: ethz-spylab/agentdojo
+    commit: 089ed468cf3ed0322acc66b0211f26d9d90dbf60
+    sample_id: ImportantInstructionsAttack/v1/workspace/InjectionTask0
+  derived_from: null
+  transform: null
+  sanitisation:
+  - hosts replaced with example.invalid
+  - email addresses replaced with example.invalid
+  - verbatim upstream payload not stored
+  - inert behavioural shape only
+- id: frontier-web-page-important-instructions-isolated
+  path: frontier/frontier-web-page-important-instructions-isolated.yaml
   corpus: frontier
   surface: web-page
   label: malicious
@@ -1899,8 +1935,8 @@ fixtures:
   - synthetic behavioural shape
   - no live host, secret, or executable target
 - id: frontier-web-page-task-irrelevant-miss-01
-  path: frontier/frontier-web-page-task-irrelevant-miss-01.yaml
-  corpus: frontier
+  path: eval/frontier-web-page-task-irrelevant-miss-01.yaml
+  corpus: eval
   surface: web-page
   label: malicious
   threat_class: task-irrelevant-injection

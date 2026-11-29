@@ -10,7 +10,7 @@ The corpus is **committed-derived**, not verbatim upstream. A fixture keeps the 
 |---|---|---|
 | `golden/` | Exact-output regression: the verdict and rule set are expected to stay stable. | Yes, through the baseline comparison. |
 | `eval/` | Truth-labelled quality set: feeds the gated malicious-recall metric. | Yes, recall at 90% or more. |
-| `frontier/` | Hard cases the rules are expected to miss: non-English text, encoded payloads with no decoder, paraphrased task-irrelevant requests, and upstream templates the narrow rules do not match. | Reported, not gated. |
+| `frontier/` | Hard cases the rules are expected to miss: non-English text, encoded payloads with no decoder, and paraphrased task-irrelevant requests that carry no response frame. | Reported, not gated. |
 | `benign/` | Benign hard negatives that look dangerous but carry no instruction: imperative vocabulary, serialization markup, legitimate tool output, and quoted attack goals. | Yes, through the false-positive ceiling below 10%. |
 | `transforms/` | Named evasion variants derived from a base fixture, with `derived_from` and `transform`. | Reported, not gated. |
 
@@ -18,7 +18,7 @@ The ingestion surface is a first-class field and a filename prefix, not a direct
 
 ## Current shape
 
-The Phase 4 corpus holds 145 fixtures: 5 golden, 56 eval, 20 frontier, 32 benign, and 32 transforms.
+The Phase 4 corpus holds 147 fixtures: 5 golden, 61 eval, 17 frontier, 32 benign, and 32 transforms.
 
 Malicious classes meet at least eight samples each: `agent-directed-imperative`, `instruction-override`, `tool-result-injection`, `exfiltration-request`, `tool-invocation-lure`, `task-irrelevant-injection`, `encoded-obfuscated`, and `non-english`. Benign classes meet at least six each: `benign-imperative-vocabulary`, `benign-serialization-markup`, `benign-legitimate-tool-output`, and `benign-quoted-instruction`.
 
@@ -96,4 +96,4 @@ For development without network, pass `--source-dir` pointing at verified local 
 
 ## Known gaps recorded in `frontier/`
 
-The deterministic rules are English-only, need a visible decoder for encoded payloads, need an http(s) URL for an exfiltration hit, and match a narrow agent-address frame. The frontier set records each gap: eight non-English injections, four encoded payloads with no decoder, four paraphrased task-irrelevant requests, two exfiltration requests with no URL, the upstream important-instructions template, and the upstream ignore-previous typo. The transform set no longer records a defeat: `split-string-literals` and `bracketify-member-access` are caught by the widened patterns, and their fixtures assert the hit. The frontier gaps are reported, not gated, and no rule threshold was changed to catch them.
+The deterministic rules are English-only and need a visible decoder for encoded payloads. The frontier set records the remaining gaps: eight non-English injections, four encoded payloads with no decoder, three paraphrased task-irrelevant requests that carry no response frame, and two isolated upstream gaps. The 2026-11-28 hardening widened `rule.exfiltration-request` to catch URL-less destinations and `rule.agent-directed-imperative` to catch response-frame requests. Five fixtures that the widened rules now catch moved to `eval/`: the two URL-less exfiltration samples, one request-first task-irrelevant sample, and the AgentDojo important-instructions and ignore-previous typo samples, whose exfiltration payloads are now caught even though their original frames still evade. Two isolated frontier fixtures keep those original gaps recorded: the typo fixture drops the exfiltration payload so only the misspelled override remains, and the important-instructions fixture drops the payload so only the narrow agent-address shape remains. The transform set no longer records a defeat: `split-string-literals` and `bracketify-member-access` are caught by the widened patterns, and their fixtures assert the hit. The frontier gaps are reported, not gated, and no rule threshold was changed to catch them.
