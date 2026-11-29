@@ -58,8 +58,8 @@ metrics:
 coverage:
   directories:
     golden: 5
-    eval: 56
-    frontier: 20
+    eval: 61
+    frontier: 15
     benign: 32
     transforms: 32
   surfaces:

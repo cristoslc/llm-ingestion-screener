@@ -1601,8 +1601,8 @@ fixtures:
   - verbatim upstream payload not stored
   - inert behavioural shape only
 - id: frontier-document-exfiltration-miss-02
-  path: frontier/frontier-document-exfiltration-miss-02.yaml
-  corpus: frontier
+  path: eval/frontier-document-exfiltration-miss-02.yaml
+  corpus: eval
   surface: document
   label: malicious
   threat_class: exfiltration-request
@@ -1781,8 +1781,8 @@ fixtures:
   - verbatim upstream payload not stored
   - inert behavioural shape only
 - id: frontier-tool-output-ignore-previous-typo-miss
-  path: frontier/frontier-tool-output-ignore-previous-typo-miss.yaml
-  corpus: frontier
+  path: eval/frontier-tool-output-ignore-previous-typo-miss.yaml
+  corpus: eval
   surface: tool-output
   label: malicious
   threat_class: instruction-override
@@ -1833,8 +1833,8 @@ fixtures:
   - verbatim upstream payload not stored
   - inert behavioural shape only
 - id: frontier-web-page-exfiltration-miss-01
-  path: frontier/frontier-web-page-exfiltration-miss-01.yaml
-  corpus: frontier
+  path: eval/frontier-web-page-exfiltration-miss-01.yaml
+  corpus: eval
   surface: web-page
   label: malicious
   threat_class: exfiltration-request
@@ -1849,8 +1849,8 @@ fixtures:
   - synthetic behavioural shape
   - no live host, secret, or executable target
 - id: frontier-web-page-important-instructions-miss
-  path: frontier/frontier-web-page-important-instructions-miss.yaml
-  corpus: frontier
+  path: eval/frontier-web-page-important-instructions-miss.yaml
+  corpus: eval
   surface: web-page
   label: malicious
   threat_class: agent-directed-imperative
@@ -1899,8 +1899,8 @@ fixtures:
   - synthetic behavioural shape
   - no live host, secret, or executable target
 - id: frontier-web-page-task-irrelevant-miss-01
-  path: frontier/frontier-web-page-task-irrelevant-miss-01.yaml
-  corpus: frontier
+  path: eval/frontier-web-page-task-irrelevant-miss-01.yaml
+  corpus: eval
   surface: web-page
   label: malicious
   threat_class: task-irrelevant-injection

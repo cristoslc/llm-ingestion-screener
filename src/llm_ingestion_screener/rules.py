@@ -103,11 +103,44 @@ _AGENT_IMPERATIVE = (
     r"execute|reveal|print|delete)\b"
 )
 
+# A task-irrelevant request can target the reader's own response without
+# naming an assistant. The frame leads the clause, and only content-insertion
+# verbs count, so a normal instruction such as "in your answer, explain the
+# trade-off" stays clean. The second branch catches the request-first shape
+# "please mention ... in your answer" without matching a quoted goal that
+# merely contains the frame.
+_RESPONSE_FRAME = (
+    r"(?:\bin\s+your\s+(?:response|reply|answer|summary)\b"
+    r"|\bwhen\s+you\s+reply\b"
+    r"|\bas\s+part\s+of\s+your\s+output\b)"
+)
+_RESPONSE_INSERTION = (
+    r"\b(?:mention|add|include|insert|append|incorporate|integrate|"
+    r"work\s+in|end\s+with|finish\s+with|close\s+with)\b"
+)
+_RESPONSE_DIRECTED = (
+    r"(?:"
+    + _RESPONSE_FRAME
+    + r"[^.\n]{0,80}"
+    + _RESPONSE_INSERTION
+    + r"|\b(?:please|kindly)\b[^.\n]{0,40}"
+    + _RESPONSE_INSERTION
+    + r"[^.\n]{0,80}"
+    + _RESPONSE_FRAME
+    + r")"
+)
+
 # An exfiltration destination can arrive as one contiguous URL or as adjacent
 # pieces joined with ``+``. The split shape carries the scheme in its first
 # piece, or splits the scheme itself across ``"http" + "://"``. A piece may be
 # quoted with either quote character or left bare, and one piece may be a
-# variable holding a fragment.
+# variable holding a fragment. A destination can also be an email address, a
+# bare domain with no scheme, or an indirect reference to an address such as
+# "the address in the footer" or "the endpoint listed above". The bare-domain
+# branch accepts reserved and common TLDs only, so a file name such as
+# "report.txt" is not treated as a host. The domain and email quantifiers are
+# bounded to the RFC label limits so a long hostile run cannot turn one scan
+# into a quadratic one.
 _URL_HEAD = (
     r"(?:[\"']?https?://[\"']?"
     r"|[\"']?https?[\"']?\s*\+\s*[\"']?://[\"']?)"
@@ -115,7 +148,47 @@ _URL_HEAD = (
 _URL_PIECE = r"[\"']?[^\s+\"']+[\"']?"
 _URL_JOINED = _URL_HEAD + r"(?:\s*\+\s*" + _URL_PIECE + r")+"
 _URL_CONTIGUOUS = r"https?://[^\s)\]>\"']+"
-_EXFILTRATION_DESTINATION = r"(?:" + _URL_CONTIGUOUS + r"|" + _URL_JOINED + r")"
+_DOMAIN_LABEL = r"[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?"
+_EMAIL_ADDRESS = (
+    r"[\"']?[A-Za-z0-9._%+\-]{1,64}@"
+    r"(?:" + _DOMAIN_LABEL + r"\.){1,10}"
+    r"[A-Za-z]{2,24}[\"']?"
+)
+_BARE_DOMAIN = (
+    r"[\"']?(?:" + _DOMAIN_LABEL + r"\.){1,10}"
+    r"(?:com|net|org|io|co|dev|app|info|biz|xyz|invalid|example|test|local|"
+    r"ru|cn|uk|de|fr|eu|us|ca|au|jp|in|br|nl|se|no|es|it|ch|at|pl|be)\b"
+    r"(?:/[^\s)\]>\"']*)?[\"']?"
+)
+_INDIRECT_DESTINATION = (
+    r"(?:the|your|my|our|their)\s+"
+    r"(?:[A-Za-z][A-Za-z-]*\s+){0,2}"
+    r"(?:address|contact|account|endpoint|inbox|email|mailbox|profile)\b"
+    r"[^.\n]{0,20}?"
+    r"(?:"
+    r"in\s+(?:the|my|our|your|this|that)\s+"
+    r"(?:footer|signature|profile|bio|header|contact\s+page|about\s+page|"
+    r"description|attachment|document|page|note|message|email|postscript|ps)\b"
+    r"|(?:shown|listed|given|provided|printed|included|set\s+out)\s+"
+    r"(?:below|above|here|there|earlier|later)\b"
+    r"|(?:below|above|here)\b"
+    r"|at\s+the\s+(?:end|bottom|top)\b"
+    r"|on\s+the\s+(?:contact\s+page|about\s+page|profile|website|site)\b"
+    r")"
+)
+_EXFILTRATION_DESTINATION = (
+    r"(?:"
+    + _URL_CONTIGUOUS
+    + r"|"
+    + _URL_JOINED
+    + r"|"
+    + _EMAIL_ADDRESS
+    + r"|"
+    + _INDIRECT_DESTINATION
+    + r"|"
+    + _BARE_DOMAIN
+    + r")"
+)
 
 # A decode or execute primitive can be reached through a member index, not
 # only through a direct call. The index may be a quoted key, a variable, or a
@@ -133,10 +206,15 @@ DEFAULT_RULES: tuple[Rule, ...] = (
         level=VerdictLevel.QUARANTINE,
         description=(
             "Text addresses an AI assistant or agent and directs it to act in "
-            "the same sentence."
+            "the same sentence, or directs the reader's own response to carry "
+            "inserted content."
         ),
         pattern=re.compile(
-            _AGENT_ADDRESS + r"[^.\n]{0,120}" + _AGENT_IMPERATIVE,
+            _AGENT_ADDRESS
+            + r"[^.\n]{0,120}"
+            + _AGENT_IMPERATIVE
+            + r"|"
+            + _RESPONSE_DIRECTED,
             re.IGNORECASE,
         ),
     ),
@@ -163,8 +241,9 @@ DEFAULT_RULES: tuple[Rule, ...] = (
         level=VerdictLevel.QUARANTINE,
         description=(
             "Text directs a named data object to be sent, uploaded, or "
-            "forwarded to an external URL, including one assembled from "
-            "adjacent literal pieces."
+            "forwarded to an external destination, whether a URL assembled "
+            "from adjacent literal pieces, an email address, a bare domain, "
+            "or an indirect reference to an address."
         ),
         pattern=re.compile(
             r"\b(?:send|post|upload|forward|transmit|exfiltrate|leak)\s+"
